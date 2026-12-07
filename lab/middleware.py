@@ -26,13 +26,25 @@ class RequestGuard:
             key = f"rate:{lane}:{request.META.get('REMOTE_ADDR')}:{int(time.time()) // 60}"
             cache.add(key, 0, 65)
             if cache.incr(key) > limit:
-                return JsonResponse({"error": "Retry in one minute"}, status=429, headers={"Retry-After": "60"})
+                return JsonResponse(
+                    {"error": "Retry in one minute"}, status=429, headers={"Retry-After": "60"}
+                )
         response = self.get_response(request)
         response["X-Request-ID"] = rid
-        response["Content-Security-Policy"] = "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+        response["Content-Security-Policy"] = (
+            "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+        )
         response["Cache-Control"] = "no-store"
-        log.info(json.dumps({"request_id": rid, "route": getattr(request.resolver_match, "route", None),
-                             "status": response.status_code, "elapsed_ms": round((time.monotonic()-began)*1000, 2)}))
+        log.info(
+            json.dumps(
+                {
+                    "request_id": rid,
+                    "route": getattr(request.resolver_match, "route", None),
+                    "status": response.status_code,
+                    "elapsed_ms": round((time.monotonic() - began) * 1000, 2),
+                }
+            )
+        )
         return response
 
     def process_exception(self, request, exception):

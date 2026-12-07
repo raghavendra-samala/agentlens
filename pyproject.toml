@@ -1,0 +1,17 @@
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+extend-exclude = ["lab/migrations"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+check_untyped_defs = true
+ignore_missing_imports = true
+files = ["packages/python-sdk/agentlens", "lab/scoring.py"]
+
+[tool.coverage.run]
+source = ["lab", "agentlens"]

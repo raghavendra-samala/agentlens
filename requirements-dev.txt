@@ -1,0 +1,7 @@
+-r requirements.txt
+coverage==7.16.2
+playwright==1.65.3
+ruff==0.17.6
+mypy==2.4.1
+pip-audit==2.10.1
+build==1.6.1

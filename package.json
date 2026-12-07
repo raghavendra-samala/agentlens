@@ -1,0 +1,19 @@
+{
+  "name": "agentlens-console",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint lab/assets/*.js",
+    "typecheck": "tsc --noEmit",
+    "build": "esbuild lab/assets/app.js --bundle --minify --outfile=dist/app.js",
+    "format:check": "prettier --check lab/assets"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "esbuild": "0.28.2",
+    "eslint": "10.16.0",
+    "globals": "16.5.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  }
+}

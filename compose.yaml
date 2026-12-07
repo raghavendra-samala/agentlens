@@ -1,0 +1,56 @@
+name: agentlens
+x-app: &app
+  build: .
+  environment:
+    POSTGRES_HOST: db
+    POSTGRES_PASSWORD_FILE: /run/local-secrets/db-password
+    AGENTLENS_DATA: /var/lib/agentlens
+    CAPTURE_PAYLOADS: ${CAPTURE_PAYLOADS:-0}
+  volumes:
+    - app-data:/var/lib/agentlens
+    - local-secrets:/run/local-secrets:ro
+services:
+  init:
+    build: .
+    user: root
+    volumes:
+      - local-secrets:/run/local-secrets
+    command: ["python","-c","from pathlib import Path; import secrets; p=Path('/run/local-secrets/db-password'); p.exists() or p.write_text(secrets.token_urlsafe(48)); p.chmod(0o444)"]
+  db:
+    image: postgres:16-alpine
+    depends_on:
+      init: {condition: service_completed_successfully}
+    environment:
+      POSTGRES_DB: agentlens
+      POSTGRES_USER: agentlens
+      POSTGRES_PASSWORD_FILE: /run/local-secrets/db-password
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+      - local-secrets:/run/local-secrets:ro
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U agentlens -d agentlens"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  web:
+    <<: *app
+    depends_on:
+      db: {condition: service_healthy}
+    command: ["sh","-ec","python manage.py migrate --noinput && exec waitress-serve --listen=0.0.0.0:8000 console.wsgi:application"]
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready',timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  worker:
+    <<: *app
+    depends_on:
+      web: {condition: service_healthy}
+    command: ["python","manage.py","worker"]
+    restart: on-failure
+volumes:
+  app-data:
+  local-secrets:
+  pg-data:
