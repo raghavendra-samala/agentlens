@@ -39,6 +39,8 @@ def intake(request):
 
 
 def health(request, probe):
+    if probe not in ("live", "ready"):
+        raise Http404
     if probe == "ready":
         with connection.cursor() as cursor:
             cursor.execute("SELECT 1")

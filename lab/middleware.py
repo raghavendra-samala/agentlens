@@ -18,7 +18,11 @@ class RequestGuard:
     def __call__(self, request):
         rid = uuid.uuid4().hex
         began = time.monotonic()
-        if int(request.META.get("CONTENT_LENGTH") or 0) > settings.DATA_UPLOAD_MAX_MEMORY_SIZE:
+        try:
+            size = int(request.META.get("CONTENT_LENGTH") or 0)
+        except ValueError:
+            return JsonResponse({"error": "Invalid Content-Length"}, status=400)
+        if size > settings.DATA_UPLOAD_MAX_MEMORY_SIZE:
             return JsonResponse({"error": "Body exceeds 1 MiB"}, status=413)
         if request.method == "POST":
             lane = "auth" if request.path.startswith("/auth/") else "write"

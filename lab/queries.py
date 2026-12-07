@@ -26,7 +26,8 @@ def scoped(project, params):
     days = int(params.get("days", 7))
     if not 1 <= days <= 365:
         raise ValueError("Window must be 1 to 365 days")
-    rows = Trace.objects.filter(project=project, start__gte=timezone.now() - timedelta(days=days))
+    now = timezone.now()
+    rows = Trace.objects.filter(project=project, start__gte=now - timedelta(days=days), start__lte=now)
     for field in ("environment", "status", "session"):
         if params.get(field):
             rows = rows.filter(**{field: params[field]})
@@ -149,9 +150,19 @@ def overview(request, project):
     rows = [serialize(x) for x in trace_rows(qs).order_by("-start")]
     spans = Span.objects.filter(trace__in=qs)
     billable = spans.filter(kind__in=BILLABLE)
-    buckets = defaultdict(list)
+    days = int(request.GET.get("days", 7))
+    end_day = timezone.now().date()
+    start_day = end_day - timedelta(days=days)
+    step = max(1, ceil((days + 1) / 16))
+    buckets = (
+        {(start_day + timedelta(days=offset)).isoformat(): [] for offset in range(0, days + 1, step)}
+        if rows
+        else {}
+    )
     for row in reversed(rows):
-        buckets[row["start"].strftime("%Y-%m-%d")].append(row)
+        offset = (row["start"].date() - start_day).days
+        bucket = (start_day + timedelta(days=step * (offset // step))).isoformat()
+        buckets.setdefault(bucket, []).append(row)
     return {
         **summarize(rows),
         "spans": sum(r["span_count"] for r in rows),

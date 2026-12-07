@@ -323,8 +323,8 @@ function chart(data) {
   const body = div("");
   const format = { count: num, errors: num, p95: ms, cost: money };
   const draw = (k) => {
-    const rows = data.trend.slice(-30),
-      max = Math.max(...rows.map((r) => r[k] || 0), 1);
+    const rows = data.trend,
+      max = Math.max(...rows.map((r) => r[k] || 0), Number.EPSILON);
     body.replaceChildren(
       rows.length
         ? div(
