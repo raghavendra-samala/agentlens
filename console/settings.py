@@ -16,6 +16,7 @@ if not SECRET_KEY:
     SECRET_KEY = secret_path.read_text()
 
 DEBUG = False
+STATIC_URL = '/static/'
 ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1,[::1]").split(",")
 INSTALLED_APPS = ["django.contrib.auth", "django.contrib.contenttypes", "django.contrib.sessions", "lab"]
 MIDDLEWARE = [

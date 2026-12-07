@@ -33,7 +33,8 @@ def scoped(project, params):
     if params.get("q"):
         rows=rows.filter(Q(name__icontains=params["q"]) | Q(uid__icontains=params["q"]))
     if params.get("model"):
-        rows=rows.filter(spans__model=params["model"]).distinct()
+        matched=Span.objects.filter(trace__project=project,model=params["model"]).values("trace_id")
+        rows=rows.filter(pk__in=matched)
     return rows
 
 
