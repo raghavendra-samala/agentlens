@@ -74,7 +74,7 @@ On a Windows laptop using SQLite, the 128-trace loopback workload ingested **38.
 ```bash
 python -m venv .venv
 # Activate .venv using your shell, then run:
-python -m pip install -r requirements-dev.txt -e ./packages/python-sdk
+python -m pip install -r requirements-dev.txt ./packages/python-sdk
 python -m playwright install chromium
 python manage.py migrate
 python manage.py seed
