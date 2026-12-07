@@ -37,6 +37,8 @@ jobs:
           AGENTLENS_DEMO_PASSWORD: ephemeral-ci-fixture
       - run: docker compose exec -T web python manage.py shell -c "from lab.models import Trace; assert Trace.objects.count() == 25"
       - run: python scripts/check_compose.py
+      - name: Run API isolation and concurrent ingestion tests on PostgreSQL
+        run: docker compose exec -T -e AGENTLENS_LOG_LEVEL=WARNING web python manage.py test tests.test_platform tests.test_permissions tests.test_concurrency
       - if: failure()
         run: docker compose logs --tail 50 web worker
       - if: always()
