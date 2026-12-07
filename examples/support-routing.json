@@ -1,0 +1,98 @@
+[
+  {
+    "id": "routing-1",
+    "input": "Refund requested after duplicate billing",
+    "expected": "billing",
+    "outputs": {
+      "baseline": "billing",
+      "candidate": "billing"
+    },
+    "metadata": {
+      "source": "synthetic support triage"
+    }
+  },
+  {
+    "id": "routing-2",
+    "input": "Parcel has not arrived",
+    "expected": "shipping",
+    "outputs": {
+      "baseline": "shipping",
+      "candidate": "shipping"
+    },
+    "metadata": {
+      "source": "synthetic support triage"
+    }
+  },
+  {
+    "id": "routing-3",
+    "input": "Forgot my password",
+    "expected": "account",
+    "outputs": {
+      "baseline": "account",
+      "candidate": "account"
+    },
+    "metadata": {
+      "source": "synthetic support triage"
+    }
+  },
+  {
+    "id": "routing-4",
+    "input": "Need a copy of my invoice",
+    "expected": "billing",
+    "outputs": {
+      "baseline": "billing",
+      "candidate": "account"
+    },
+    "metadata": {
+      "source": "synthetic support triage"
+    }
+  },
+  {
+    "id": "routing-5",
+    "input": "Update my delivery address",
+    "expected": "shipping",
+    "outputs": {
+      "baseline": "shipping",
+      "candidate": "shipping"
+    },
+    "metadata": {
+      "source": "synthetic support triage"
+    }
+  },
+  {
+    "id": "routing-6",
+    "input": "Enable two factor authentication",
+    "expected": "account",
+    "outputs": {
+      "baseline": "account",
+      "candidate": "account"
+    },
+    "metadata": {
+      "source": "synthetic support triage"
+    }
+  },
+  {
+    "id": "routing-7",
+    "input": "Charge is in the wrong currency",
+    "expected": "billing",
+    "outputs": {
+      "baseline": "billing",
+      "candidate": "billing"
+    },
+    "metadata": {
+      "source": "synthetic support triage"
+    }
+  },
+  {
+    "id": "routing-8",
+    "input": "Damaged package at delivery",
+    "expected": "shipping",
+    "outputs": {
+      "baseline": "shipping",
+      "candidate": "shipping"
+    },
+    "metadata": {
+      "source": "synthetic support triage"
+    }
+  }
+]

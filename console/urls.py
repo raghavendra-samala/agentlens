@@ -1,7 +1,12 @@
 from django.urls import path
-from lab import accounts, queries, views
+from lab import accounts, alerts, evaluations, queries, views
 
 urlpatterns = [
+    path("api/p/<int:pid>/datasets",evaluations.datasets),
+    path("api/p/<int:pid>/revisions/<int:rid>",evaluations.export),
+    path("api/p/<int:pid>/runs",evaluations.runs),
+    path("api/p/<int:pid>/runs/<int:rid>",evaluations.run_detail),
+    path("api/p/<int:pid>/alerts",alerts.alerts),
     path("",views.index), path("assets/<str:name>",views.asset),
     path("health/<str:probe>",views.health), path("metrics",views.metrics),
     path("auth/<str:action>",accounts.auth), path("api/projects",accounts.projects),
